@@ -190,21 +190,21 @@
 </head>
 <body class="min-h-screen pb-36 lg:pb-16 selection:bg-emerald-500 selection:text-zinc-950">
 
-    <!-- Toast Notifications -->
-    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Toast Notifications (positioned away from header buttons & mobile bottom bar) -->
+    <div id="toast-container" class="fixed bottom-20 lg:bottom-5 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-1.5 pointer-events-none items-center sm:items-end"></div>
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-zinc-800/90 px-3.5 sm:px-4 py-2.5 sm:py-3.5 no-print">
+    <header class="sticky top-0 z-40 glass-nav border-b border-zinc-800/90 px-3 sm:px-4 py-2.5 sm:py-3.5 no-print">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <!-- Brand Title -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 border border-emerald-400/30 shrink-0">
-                    <i data-lucide="box" class="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950 stroke-[2.5]"></i>
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 border border-emerald-400/30 shrink-0">
+                    <i data-lucide="box" class="w-4 h-4 sm:w-6 sm:h-6 text-zinc-950 stroke-[2.5]"></i>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <h1 class="font-display font-bold text-sm sm:text-xl tracking-tight text-white whitespace-nowrap">CUBE FORGE <span class="text-emerald-400">3D</span></h1>
-                        <span class="text-[9px] sm:text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">PRO</span>
+                        <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">PRO</span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-zinc-400 truncate flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
@@ -248,14 +248,19 @@
                 </button>
             </div>
 
-            <!-- Mobile Header Action Buttons (Compact, never overflows) -->
+            <!-- Mobile Header Action Buttons (Compact, quick Reset + Guia + Menu) -->
             <div class="flex md:hidden items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openPricingGuideModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center gap-1 active:scale-95 shrink-0" title="Como Cobrar? Guia de Precificação">
+                <button type="button" onclick="confirmResetAll()" class="px-2 py-1.5 rounded-xl bg-zinc-900 hover:bg-rose-950/40 border border-zinc-700 hover:border-rose-500/40 text-rose-400 text-[11px] font-bold flex items-center gap-1 active:scale-95 shrink-0" title="Limpar e resetar mesa" aria-label="Resetar calculadora">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Reset</span>
+                </button>
+
+                <button type="button" onclick="openPricingGuideModal()" class="px-2 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold flex items-center gap-1 active:scale-95 shrink-0" title="Como Cobrar? Guia de Precificação">
                     <i data-lucide="help-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span>Guia</span>
                 </button>
 
-                <button type="button" onclick="openMobileMenuModal()" class="p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200 active:scale-95 flex items-center justify-center hover:bg-zinc-800" aria-label="Abrir menu de opções">
+                <button type="button" onclick="openMobileMenuModal()" class="p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200 active:scale-95 flex items-center justify-center hover:bg-zinc-800 shrink-0" aria-label="Abrir menu de opções">
                     <i data-lucide="menu" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -2000,14 +2005,16 @@
             calculateAll();
         }
 
-        function resetKobra4ResearchDefaults() {
+        function resetKobra4ResearchDefaults(silent = false) {
             document.getElementById('printerValue').value = '3339';
             document.getElementById('printerLifespan').value = '5000';
             document.getElementById('maintenanceHourly').value = '0.25';
             selectPowerPreset(220, 'pwr-220');
             selectKwhTariff(1.11, 'kwh-edp-real');
             selectMachineMode('real');
-            showToast('Estudo técnico Anycubic Kobra 4 Combo restaurado!', 'success');
+            if (!silent) {
+                showToast('Estudo técnico Anycubic Kobra 4 Combo restaurado!', 'success');
+            }
         }
 
         // --- 5. QUICK ADD-ON CHECKLIST & CUSTOM EXTRAS ---
@@ -3080,8 +3087,8 @@
             document.getElementById('laborMinutes').value = '';
             document.getElementById('laborHourlyRate').value = '25.00';
 
-            // Reset machine to Kobra 4 study
-            resetKobra4ResearchDefaults();
+            // Reset machine to Kobra 4 study (silent to avoid duplicate toast)
+            resetKobra4ResearchDefaults(true);
 
             // Reset strategy & channel
             selectPricingStrategy('markup');
@@ -3304,6 +3311,13 @@
 
         function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            // Keep at most 1 previous toast so notifications never pile up
+            while (container.children.length >= 2 && container.firstElementChild) {
+                container.firstElementChild.remove();
+            }
+
             const el = document.createElement('div');
             let bg = 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200';
             let dot = 'bg-emerald-400';
@@ -3316,13 +3330,16 @@
                 dot = 'bg-amber-400';
             }
 
-            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${bg}`;
+            el.className = `pointer-events-auto cursor-pointer px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 max-w-full ${bg}`;
+            el.title = 'Clique para fechar';
+            el.onclick = () => el.remove();
             el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
             container.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }, 3200);
+                el.style.transform = 'translateY(6px)';
+                setTimeout(() => el.remove(), 200);
+            }, 1800);
         }
 
         // Auto-hide mobile bottom bar when receipt is already visible in viewport
