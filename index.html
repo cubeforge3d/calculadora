@@ -3391,7 +3391,8 @@
     // Valores base editáveis no Pages CMS (valores.json)
     fetch('valores.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(v => {
         if (!v) return;
-        const mats = { pla: v.pla, petg: v.petg, silk: v.pla_silk, abs: v.abs_tpu };
+        const f = v.filamentos || v, p = v.pintura || v, e = v.extras || v;
+        const mats = { pla: f.pla, petg: f.petg, silk: f.pla_silk, abs: f.abs_tpu };
         const labels = { pla: 'PLA Padrão', petg: 'PETG Resistente', silk: 'PLA Silk / Multicor', abs: 'ABS / ASA / TPU' };
         Object.keys(mats).forEach(k => {
             const btn = document.getElementById('mat-' + k);
@@ -3401,9 +3402,9 @@
                 if (priceEl) priceEl.textContent = 'R$ ' + Number(mats[k]).toFixed(2).replace('.', ',') + '/kg';
             }
         });
-        if (v.pla != null && typeof selectMaterialPreset === 'function') selectMaterialPreset('pla', v.pla, 'PLA Padrão');
+        if (f.pla != null && typeof selectMaterialPreset === 'function') selectMaterialPreset('pla', f.pla, 'PLA Padrão');
         const porPeca = (preco, pecas) => (preco != null && pecas) ? preco / pecas : null;
-        const extras = { box: v.caixa_bolha, primer: porPeca(v.primer_preco_lata, v.primer_pecas_por_lata), paint: porPeca(v.tinta_preco_lata, v.tinta_pecas_por_lata), varnish: porPeca(v.verniz_preco_lata, v.verniz_pecas_por_lata), keyring: v.argola_chaveiro, magnets: v.imas, glue: v.cola };
+        const extras = { box: e.caixa_bolha, primer: porPeca(p.primer_preco_lata, p.primer_pecas_por_lata), paint: porPeca(p.tinta_preco_lata, p.tinta_pecas_por_lata), varnish: porPeca(p.verniz_preco_lata, p.verniz_pecas_por_lata), keyring: e.argola_chaveiro, magnets: e.imas, glue: e.cola };
         if (typeof state !== 'undefined' && Array.isArray(state.quickAddons)) {
             state.quickAddons.forEach(a => { if (extras[a.id] != null) a.cost = extras[a.id]; });
             if (typeof renderQuickAddons === 'function') renderQuickAddons();
