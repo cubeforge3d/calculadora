@@ -2478,7 +2478,7 @@
                     const pl = state.plates.find(p => p.id === baseSel);
                     if (pl) baseGrams = (parseFloat(pl.weightGrams) || 0) / ((state.multiBatchMode === 'batch' && qty > 1) ? qty : 1);
                 }
-                const effGrams = (baseGrams > 0 ? baseGrams : 100) * coverage; // sem peso digitado, mostra valor de referencia p/ 100g
+                const effGrams = baseGrams * coverage;
                 const costByWeight = (preco, mlTotal, mlPor100g) => (preco != null && mlTotal) ? (effGrams / 100) * (mlPor100g || 0) * (preco / mlTotal) : null;
                 const pnt = vb.pintura || {}, cola = vb.cola || {};
                 const dyn = {
@@ -2489,7 +2489,15 @@
                 };
                 let changed = false;
                 state.quickAddons.forEach(a => { if (dyn[a.id] != null && Math.abs(a.cost - dyn[a.id]) > 0.001) { a.cost = dyn[a.id]; changed = true; } });
-                if (changed && document.activeElement?.tagName !== 'INPUT') renderQuickAddons();
+                if (changed) {
+                    // atualiza os valores exibidos sem roubar o foco de quem esta digitando o peso
+                    const grid = document.getElementById('quick-addons-grid');
+                    if (grid) [...grid.children].forEach((div, i) => {
+                        const inp = div.querySelector('input');
+                        const item = state.quickAddons[i];
+                        if (inp && item && document.activeElement !== inp) inp.value = item.cost.toFixed(2);
+                    });
+                }
             } catch(e) {}
 
             // Packaging, Finishing & Manual Labor (per unit / per kit)
