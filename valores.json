@@ -5,5 +5,6 @@
     "tinta_preco_lata": 35, "tinta_pecas_por_lata": 20,
     "verniz_preco_lata": 35, "verniz_pecas_por_lata": 20
   },
-  "extras": { "caixa_bolha": 2.5, "argola_chaveiro": 0.8, "imas": 1.8, "cola": 0.5 }
+  "cola": { "preco_pote": 15, "ml_pote": 100, "ml_por_peca": 2 },
+  "extras": { "caixa_bolha": 2.5, "argola_chaveiro": 0.8, "imas": 1.8 }
 }
