@@ -1,0 +1,15 @@
+content:
+  - name: valores
+    label: Valores Base da Calculadora
+    type: file
+    path: valores.json
+    fields:
+      - { name: pla, label: "PLA normal (R$/kg)", type: number }
+      - { name: pla_silk, label: "PLA Silk (R$/kg)", type: number }
+      - { name: petg, label: "PETG (R$/kg)", type: number }
+      - { name: abs_tpu, label: "ABS / TPU (R$/kg)", type: number }
+      - { name: caixa_bolha, label: "Caixa + plástico bolha (R$/un)", type: number }
+      - { name: tinta_verniz, label: "Primer / tinta / verniz (R$/un)", type: number }
+      - { name: argola_chaveiro, label: "Argola de chaveiro / corrente (R$/un)", type: number }
+      - { name: imas, label: "Ímãs (R$/un)", type: number }
+      - { name: cola, label: "Cola (R$/un)", type: number }
