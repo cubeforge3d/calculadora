@@ -2877,7 +2877,7 @@
                     purgeGrams: document.getElementById('purgeGrams')?.value || '',
                     printHours: document.getElementById('printHours')?.value || '',
                     printMinutes: document.getElementById('printMinutes')?.value || '',
-                    filamentPriceKg: document.getElementById('filamentPriceKg')?.value || '80.00',
+                    filamentPriceKg: document.getElementById('filamentPriceKg')?.value || '100.00',
                     failureRate: document.getElementById('failureRate')?.value || '10',
                     materialId: state.materialId,
 
@@ -3196,7 +3196,7 @@
                 document.getElementById('purgeGrams').value = p.purgeGrams || '';
                 document.getElementById('printHours').value = p.printHours || '';
                 document.getElementById('printMinutes').value = p.printMinutes || '';
-                document.getElementById('filamentPriceKg').value = p.filamentPriceKg || 80;
+                document.getElementById('filamentPriceKg').value = p.filamentPriceKg || 100;
                 if (p.failureRate !== undefined) document.getElementById('failureRate').value = p.failureRate;
 
                 if (p.multiProjectName !== undefined && document.getElementById('multiProjectName')) {
