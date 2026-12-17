@@ -4,17 +4,29 @@ content:
     type: file
     path: valores.json
     fields:
-      - { name: pla, label: "PLA normal (R$/kg)", type: number }
-      - { name: pla_silk, label: "PLA Silk (R$/kg)", type: number }
-      - { name: petg, label: "PETG (R$/kg)", type: number }
-      - { name: abs_tpu, label: "ABS / TPU (R$/kg)", type: number }
-      - { name: caixa_bolha, label: "Caixa + plástico bolha (R$/un)", type: number }
-      - { name: primer_preco_lata, label: "Primer - preço da lata (R$)", type: number }
-      - { name: primer_pecas_por_lata, label: "Primer - peças que uma lata rende", type: number }
-      - { name: tinta_preco_lata, label: "Tinta - preço da lata (R$)", type: number }
-      - { name: tinta_pecas_por_lata, label: "Tinta - peças que uma lata rende", type: number }
-      - { name: verniz_preco_lata, label: "Verniz - preço da lata (R$)", type: number }
-      - { name: verniz_pecas_por_lata, label: "Verniz - peças que uma lata rende", type: number }
-      - { name: argola_chaveiro, label: "Argola de chaveiro / corrente (R$/un)", type: number }
-      - { name: imas, label: "Ímãs (R$/un)", type: number }
-      - { name: cola, label: "Cola (R$/un)", type: number }
+      - name: filamentos
+        label: "🧵 Filamentos (preço por kg)"
+        type: object
+        fields:
+          - { name: pla, label: "PLA normal (R$/kg)", type: number }
+          - { name: pla_silk, label: "PLA Silk (R$/kg)", type: number }
+          - { name: petg, label: "PETG (R$/kg)", type: number }
+          - { name: abs_tpu, label: "ABS / TPU (R$/kg)", type: number }
+      - name: pintura
+        label: "🎨 Pintura (preço da lata e rendimento)"
+        type: object
+        fields:
+          - { name: primer_preco_lata, label: "Primer - preço da lata (R$)", type: number }
+          - { name: primer_pecas_por_lata, label: "Primer - peças por lata", type: number }
+          - { name: tinta_preco_lata, label: "Tinta - preço da lata (R$)", type: number }
+          - { name: tinta_pecas_por_lata, label: "Tinta - peças por lata", type: number }
+          - { name: verniz_preco_lata, label: "Verniz - preço da lata (R$)", type: number }
+          - { name: verniz_pecas_por_lata, label: "Verniz - peças por lata", type: number }
+      - name: extras
+        label: "📦 Itens extras (por unidade)"
+        type: object
+        fields:
+          - { name: caixa_bolha, label: "Caixa + plástico bolha (R$/un)", type: number }
+          - { name: argola_chaveiro, label: "Argola de chaveiro / corrente (R$/un)", type: number }
+          - { name: imas, label: "Ímãs (R$/un)", type: number }
+          - { name: cola, label: "Cola (R$/un)", type: number }
