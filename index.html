@@ -1580,7 +1580,8 @@
                 { id: 'box', name: 'Caixa + Plástico Bolha', cost: 2.50, active: false },
                 { id: 'paint', name: 'Primer / Tinta / Verniz', cost: 3.50, active: false },
                 { id: 'keyring', name: 'Argola de Chaveiro / Corrente', cost: 0.80, active: false },
-                { id: 'magnets', name: 'Ímãs de Neodímio / Cola', cost: 1.80, active: false }
+                { id: 'magnets', name: 'Ímãs de Neodímio', cost: 1.80, active: false },
+                { id: 'glue', name: 'Cola', cost: 0.50, active: false }
             ],
             customExtras: [],
             plates: [
@@ -3058,7 +3059,8 @@
                 { id: 'box', name: 'Caixa + Plástico Bolha', cost: 2.50, active: false },
                 { id: 'paint', name: 'Primer / Tinta / Verniz', cost: 3.50, active: false },
                 { id: 'keyring', name: 'Argola de Chaveiro / Corrente', cost: 0.80, active: false },
-                { id: 'magnets', name: 'Ímãs de Neodímio / Cola', cost: 1.80, active: false }
+                { id: 'magnets', name: 'Ímãs de Neodímio', cost: 1.80, active: false },
+                { id: 'glue', name: 'Cola', cost: 0.50, active: false }
             ];
             state.customExtras = [];
             state.plates = [
@@ -3379,6 +3381,30 @@
                 showToast('Campos e placas restaurados da sessão anterior!', 'info');
             }
         });
+    </script>
+
+    <script>
+    // Valores base editáveis no Pages CMS (valores.json)
+    fetch('valores.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(v => {
+        if (!v) return;
+        const mats = { pla: v.pla, petg: v.petg, silk: v.pla_silk, abs: v.abs_tpu };
+        const labels = { pla: 'PLA Padrão', petg: 'PETG Resistente', silk: 'PLA Silk / Multicor', abs: 'ABS / ASA / TPU' };
+        Object.keys(mats).forEach(k => {
+            const btn = document.getElementById('mat-' + k);
+            if (btn && mats[k] != null) {
+                btn.setAttribute('onclick', "selectMaterialPreset('" + k + "', " + mats[k] + ", '" + labels[k] + "')");
+                const priceEl = btn.querySelector('span.font-mono');
+                if (priceEl) priceEl.textContent = 'R$ ' + Number(mats[k]).toFixed(2).replace('.', ',') + '/kg';
+            }
+        });
+        if (v.pla != null && typeof selectMaterialPreset === 'function') selectMaterialPreset('pla', v.pla, 'PLA Padrão');
+        const extras = { box: v.caixa_bolha, paint: v.tinta_verniz, keyring: v.argola_chaveiro, magnets: v.imas, glue: v.cola };
+        if (typeof state !== 'undefined' && Array.isArray(state.quickAddons)) {
+            state.quickAddons.forEach(a => { if (extras[a.id] != null) a.cost = extras[a.id]; });
+            if (typeof renderQuickAddons === 'function') renderQuickAddons();
+            if (typeof calculateAll === 'function') calculateAll();
+        }
+    }).catch(() => {});
     </script>
 </body>
 </html>
