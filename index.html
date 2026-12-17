@@ -2478,7 +2478,7 @@
                     const pl = state.plates.find(p => p.id === baseSel);
                     if (pl) baseGrams = (parseFloat(pl.weightGrams) || 0) / ((state.multiBatchMode === 'batch' && qty > 1) ? qty : 1);
                 }
-                const effGrams = baseGrams * coverage;
+                const effGrams = (baseGrams > 0 ? baseGrams : 100) * coverage; // sem peso digitado, mostra valor de referencia p/ 100g
                 const costByWeight = (preco, mlTotal, mlPor100g) => (preco != null && mlTotal) ? (effGrams / 100) * (mlPor100g || 0) * (preco / mlTotal) : null;
                 const pnt = vb.pintura || {}, cola = vb.cola || {};
                 const dyn = {
