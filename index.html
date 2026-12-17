@@ -744,6 +744,34 @@
                     </div>
                 </div>
 
+                <!-- Estimativa automática pintura/cola por peso -->
+                <div class="mb-5 p-4 rounded-xl bg-zinc-900/90 border border-purple-500/30">
+                    <label class="block text-xs font-bold text-white mb-2">🎨 Estimativa de pintura e cola (automática pelo peso)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Calcular sobre</label>
+                            <select id="paint-base" onchange="calculateAll()" class="w-full bg-elevated border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <option value="all">Peça / projeto inteiro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Quanto vai pintar/colar</label>
+                            <select id="paint-coverage-preset" onchange="onCoveragePreset(this.value)" class="w-full bg-elevated border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <option value="25">Só detalhes (25%)</option>
+                                <option value="50">Metade (50%)</option>
+                                <option value="75">Maioria (75%)</option>
+                                <option value="100" selected>Peça toda (100%)</option>
+                                <option value="custom">Ajustar na barra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Cobertura: <span id="paint-coverage-label" class="text-emerald-300 font-mono font-bold">100%</span></label>
+                            <input type="range" id="paint-coverage" min="5" max="100" step="5" value="100" oninput="onCoverageSlider(this.value)" class="w-full mt-2">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-zinc-500 mt-2">Primer, tinta, verniz e cola são estimados pelo peso selecionado × cobertura. É só marcar os itens abaixo.</p>
+                </div>
+
                 <!-- Interactive Toggleable Add-on Pills -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-zinc-300 mb-2.5">Checklist Rápido de Insumos (por unidade):</label>
@@ -2040,6 +2068,19 @@
         }
 
         // --- 5. QUICK ADD-ON CHECKLIST & CUSTOM EXTRAS ---
+
+        function onCoveragePreset(v){ if(v!=='custom'){ document.getElementById('paint-coverage').value=v; document.getElementById('paint-coverage-label').textContent=v+'%'; } calculateAll(); }
+        function onCoverageSlider(v){ document.getElementById('paint-coverage-label').textContent=v+'%'; document.getElementById('paint-coverage-preset').value='custom'; calculateAll(); }
+        function refreshPaintBaseOptions(){
+            const sel=document.getElementById('paint-base'); if(!sel) return;
+            const cur=sel.value;
+            let html='<option value="all">Peça / projeto inteiro</option>';
+            if(state.activeTab==='multi' && Array.isArray(state.plates)){
+                state.plates.forEach((p,i)=>{ html+=`<option value="${p.id}">Só ${escapeHtml(p.name||('Placa #'+(i+1)))} (${p.weightGrams||0}g)</option>`; });
+            }
+            if(sel.innerHTML!==html){ sel.innerHTML=html; sel.value=[...sel.options].some(o=>o.value===cur)?cur:'all'; }
+        }
+
         function renderQuickAddons() {
             const grid = document.getElementById('quick-addons-grid');
             grid.innerHTML = '';
@@ -2425,6 +2466,31 @@
                     ? `${kitGrams.toFixed(0)}g/kit • ${hours}h${minutes > 0 ? minutes + 'm' : ''}/kit (Total: ${totalGramsBatch.toFixed(0)}g • ${totalHoursDisplay}h${totalMinutesDisplay > 0 ? totalMinutesDisplay + 'm' : ''})`
                     : `${kitGrams.toFixed(0)}g • ${hours}h${minutes > 0 ? minutes + 'm' : ''} (${state.plates.length} pl)`;
             }
+
+            // Estimativa pintura/cola pelo peso x cobertura
+            refreshPaintBaseOptions();
+            try {
+                const vb = window.__valoresBase || {};
+                const coverage = (parseFloat(document.getElementById('paint-coverage')?.value) || 100) / 100;
+                const baseSel = document.getElementById('paint-base')?.value || 'all';
+                let baseGrams = qty > 0 ? totalGramsBatch / qty : totalGramsBatch;
+                if (baseSel !== 'all' && Array.isArray(state.plates)) {
+                    const pl = state.plates.find(p => p.id === baseSel);
+                    if (pl) baseGrams = (parseFloat(pl.weightGrams) || 0) / ((state.multiBatchMode === 'batch' && qty > 1) ? qty : 1);
+                }
+                const effGrams = baseGrams * coverage;
+                const costByWeight = (preco, mlTotal, mlPor100g) => (preco != null && mlTotal) ? (effGrams / 100) * (mlPor100g || 0) * (preco / mlTotal) : null;
+                const pnt = vb.pintura || {}, cola = vb.cola || {};
+                const dyn = {
+                    primer: costByWeight(pnt.primer_preco_lata, pnt.primer_ml_lata, pnt.primer_ml_por_100g ?? 8),
+                    paint: costByWeight(pnt.tinta_preco_lata, pnt.tinta_ml_lata, pnt.tinta_ml_por_100g ?? 10),
+                    varnish: costByWeight(pnt.verniz_preco_lata, pnt.verniz_ml_lata, pnt.verniz_ml_por_100g ?? 6),
+                    glue: costByWeight(cola.preco_pote, cola.ml_pote, cola.ml_por_100g ?? 3)
+                };
+                let changed = false;
+                state.quickAddons.forEach(a => { if (dyn[a.id] != null && Math.abs(a.cost - dyn[a.id]) > 0.001) { a.cost = dyn[a.id]; changed = true; } });
+                if (changed && document.activeElement?.tagName !== 'INPUT') renderQuickAddons();
+            } catch(e) {}
 
             // Packaging, Finishing & Manual Labor (per unit / per kit)
             let addonsPerUnit = 0;
@@ -3411,7 +3477,7 @@
     <script>
     // Valores base editáveis no Pages CMS (valores.json)
     fetch('valores.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(v => {
-        if (!v) return;
+        if (!v) return; window.__valoresBase = v;
         const f = v.filamentos || v, p = v.pintura || v, e = v.extras || v, c = v.cola || {};
         const mats = { pla: f.pla, petg: f.petg, silk: f.pla_silk, abs: f.abs_tpu };
         const labels = { pla: 'PLA Padrão', petg: 'PETG Resistente', silk: 'PLA Silk / Multicor', abs: 'ABS / ASA / TPU' };
