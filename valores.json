@@ -1,10 +1,25 @@
 {
-  "filamentos": { "pla": 100, "pla_silk": 120, "petg": 60, "abs_tpu": 95 },
-  "pintura": {
-    "primer_preco_lata": 35, "primer_ml_lata": 400, "primer_ml_por_100g": 8,
-    "tinta_preco_lata": 35, "tinta_ml_lata": 400, "tinta_ml_por_100g": 10,
-    "verniz_preco_lata": 35, "verniz_ml_lata": 400, "verniz_ml_por_100g": 6
+  "filamentos": {
+    "pla": 100,
+    "pla_silk": 120,
+    "petg": 60,
+    "abs_tpu": 95
   },
-  "cola": { "preco_pote": 15, "ml_pote": 100, "ml_por_100g": 3 },
-  "extras": { "caixa_bolha": 2.5, "argola_chaveiro": 0.8, "imas": 1.8 }
+  "pintura": {
+    "primer_preco_lata": 35,
+    "primer_ml_lata": 400,
+    "tinta_preco_lata": 35,
+    "tinta_ml_lata": 400,
+    "verniz_preco_lata": 35,
+    "verniz_ml_lata": 400
+  },
+  "cola": {
+    "preco_pote": 15,
+    "ml_pote": 100
+  },
+  "extras": {
+    "caixa_bolha": 2.5,
+    "argola_chaveiro": 0.8,
+    "imas": 1.8
+  }
 }
