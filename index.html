@@ -1578,7 +1578,9 @@
             channelId: 'card',
             quickAddons: [
                 { id: 'box', name: 'Caixa + Plástico Bolha', cost: 2.50, active: false },
-                { id: 'paint', name: 'Primer / Tinta / Verniz', cost: 3.50, active: false },
+                { id: 'primer', name: 'Primer (por peça)', cost: 1.75, active: false },
+                { id: 'paint', name: 'Tinta (por peça)', cost: 1.75, active: false },
+                { id: 'varnish', name: 'Verniz (por peça)', cost: 1.75, active: false },
                 { id: 'keyring', name: 'Argola de Chaveiro / Corrente', cost: 0.80, active: false },
                 { id: 'magnets', name: 'Ímãs de Neodímio', cost: 1.80, active: false },
                 { id: 'glue', name: 'Cola', cost: 0.50, active: false }
@@ -3057,7 +3059,9 @@
             state.channelId = 'card';
             state.quickAddons = [
                 { id: 'box', name: 'Caixa + Plástico Bolha', cost: 2.50, active: false },
-                { id: 'paint', name: 'Primer / Tinta / Verniz', cost: 3.50, active: false },
+                { id: 'primer', name: 'Primer (por peça)', cost: 1.75, active: false },
+                { id: 'paint', name: 'Tinta (por peça)', cost: 1.75, active: false },
+                { id: 'varnish', name: 'Verniz (por peça)', cost: 1.75, active: false },
                 { id: 'keyring', name: 'Argola de Chaveiro / Corrente', cost: 0.80, active: false },
                 { id: 'magnets', name: 'Ímãs de Neodímio', cost: 1.80, active: false },
                 { id: 'glue', name: 'Cola', cost: 0.50, active: false }
@@ -3398,7 +3402,8 @@
             }
         });
         if (v.pla != null && typeof selectMaterialPreset === 'function') selectMaterialPreset('pla', v.pla, 'PLA Padrão');
-        const extras = { box: v.caixa_bolha, paint: v.tinta_verniz, keyring: v.argola_chaveiro, magnets: v.imas, glue: v.cola };
+        const porPeca = (preco, pecas) => (preco != null && pecas) ? preco / pecas : null;
+        const extras = { box: v.caixa_bolha, primer: porPeca(v.primer_preco_lata, v.primer_pecas_por_lata), paint: porPeca(v.tinta_preco_lata, v.tinta_pecas_por_lata), varnish: porPeca(v.verniz_preco_lata, v.verniz_pecas_por_lata), keyring: v.argola_chaveiro, magnets: v.imas, glue: v.cola };
         if (typeof state !== 'undefined' && Array.isArray(state.quickAddons)) {
             state.quickAddons.forEach(a => { if (extras[a.id] != null) a.cost = extras[a.id]; });
             if (typeof renderQuickAddons === 'function') renderQuickAddons();
