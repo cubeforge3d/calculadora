@@ -4,7 +4,12 @@
   "petg": 60,
   "abs_tpu": 95,
   "caixa_bolha": 2.5,
-  "tinta_verniz": 3.5,
+  "primer_preco_lata": 35,
+  "primer_pecas_por_lata": 20,
+  "tinta_preco_lata": 35,
+  "tinta_pecas_por_lata": 20,
+  "verniz_preco_lata": 35,
+  "verniz_pecas_por_lata": 20,
   "argola_chaveiro": 0.8,
   "imas": 1.8,
   "cola": 0.5
