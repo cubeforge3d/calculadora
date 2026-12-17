@@ -22,6 +22,13 @@ content:
           - { name: tinta_pecas_por_lata, label: "Tinta - peças por lata", type: number }
           - { name: verniz_preco_lata, label: "Verniz - preço da lata (R$)", type: number }
           - { name: verniz_pecas_por_lata, label: "Verniz - peças por lata", type: number }
+      - name: cola
+        label: "🧴 Cola (potinho)"
+        type: object
+        fields:
+          - { name: preco_pote, label: "Preço do potinho (R$)", type: number }
+          - { name: ml_pote, label: "Quantos ml tem o potinho", type: number }
+          - { name: ml_por_peca, label: "Ml usados por peça (estimativa)", type: number }
       - name: extras
         label: "📦 Itens extras (por unidade)"
         type: object
@@ -29,4 +36,3 @@ content:
           - { name: caixa_bolha, label: "Caixa + plástico bolha (R$/un)", type: number }
           - { name: argola_chaveiro, label: "Argola de chaveiro / corrente (R$/un)", type: number }
           - { name: imas, label: "Ímãs (R$/un)", type: number }
-          - { name: cola, label: "Cola (R$/un)", type: number }
