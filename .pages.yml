@@ -17,18 +17,21 @@ content:
         type: object
         fields:
           - { name: primer_preco_lata, label: "Primer - preço da lata (R$)", type: number }
-          - { name: primer_pecas_por_lata, label: "Primer - peças por lata", type: number }
+          - { name: primer_ml_lata, label: "Primer - ml da lata", type: number }
+          - { name: primer_ml_por_100g, label: "Primer - ml usados a cada 100g de peça (estimativa)", type: number }
           - { name: tinta_preco_lata, label: "Tinta - preço da lata (R$)", type: number }
-          - { name: tinta_pecas_por_lata, label: "Tinta - peças por lata", type: number }
+          - { name: tinta_ml_lata, label: "Tinta - ml da lata", type: number }
+          - { name: tinta_ml_por_100g, label: "Tinta - ml usados a cada 100g de peça (estimativa)", type: number }
           - { name: verniz_preco_lata, label: "Verniz - preço da lata (R$)", type: number }
-          - { name: verniz_pecas_por_lata, label: "Verniz - peças por lata", type: number }
+          - { name: verniz_ml_lata, label: "Verniz - ml da lata", type: number }
+          - { name: verniz_ml_por_100g, label: "Verniz - ml usados a cada 100g de peça (estimativa)", type: number }
       - name: cola
         label: "🧴 Cola (potinho)"
         type: object
         fields:
           - { name: preco_pote, label: "Preço do potinho (R$)", type: number }
           - { name: ml_pote, label: "Quantos ml tem o potinho", type: number }
-          - { name: ml_por_peca, label: "Ml usados por peça (estimativa)", type: number }
+          - { name: ml_por_100g, label: "Ml usados a cada 100g de peça (estimativa)", type: number }
       - name: extras
         label: "📦 Itens extras (por unidade)"
         type: object
