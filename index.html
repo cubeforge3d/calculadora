@@ -325,31 +325,31 @@
                         <span class="text-[11px] text-emerald-400 font-mono" id="active-material-label">Selecionado: PLA Padrão</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
-                        <button type="button" onclick="selectMaterialPreset('pla', 80, 'PLA Padrão')" id="mat-pla" class="selectable-btn is-active rounded-xl p-2.5 text-left flex flex-col justify-between">
+                        <button type="button" onclick="selectMaterialPreset('pla', 100, 'PLA Padrão')" id="mat-pla" class="selectable-btn is-active rounded-xl p-2.5 text-left flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full mb-1">
                                 <span class="text-xs font-bold">PLA Padrão</span>
                                 <span class="check-badge w-4 h-4 rounded-full bg-emerald-500 text-zinc-950 items-center justify-center text-[10px] font-extrabold">✓</span>
                                 <span class="inactive-dot w-2 h-2 rounded-full bg-zinc-700"></span>
                             </div>
-                            <span class="text-xs font-mono text-emerald-300">R$ 80,00/kg</span>
+                            <span class="text-xs font-mono text-emerald-300">R$ 100,00/kg</span>
                         </button>
 
-                        <button type="button" onclick="selectMaterialPreset('petg', 85, 'PETG Resistente')" id="mat-petg" class="selectable-btn rounded-xl p-2.5 text-left flex flex-col justify-between">
+                        <button type="button" onclick="selectMaterialPreset('petg', 60, 'PETG Resistente')" id="mat-petg" class="selectable-btn rounded-xl p-2.5 text-left flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full mb-1">
                                 <span class="text-xs font-bold">PETG</span>
                                 <span class="check-badge w-4 h-4 rounded-full bg-emerald-500 text-zinc-950 items-center justify-center text-[10px] font-extrabold">✓</span>
                                 <span class="inactive-dot w-2 h-2 rounded-full bg-zinc-700"></span>
                             </div>
-                            <span class="text-xs font-mono text-zinc-400">R$ 85,00/kg</span>
+                            <span class="text-xs font-mono text-zinc-400">R$ 60,00/kg</span>
                         </button>
 
-                        <button type="button" onclick="selectMaterialPreset('silk', 110, 'PLA Silk / Multicor')" id="mat-silk" class="selectable-btn rounded-xl p-2.5 text-left flex flex-col justify-between">
+                        <button type="button" onclick="selectMaterialPreset('silk', 120, 'PLA Silk / Multicor')" id="mat-silk" class="selectable-btn rounded-xl p-2.5 text-left flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full mb-1">
                                 <span class="text-xs font-bold">PLA Silk / Duo</span>
                                 <span class="check-badge w-4 h-4 rounded-full bg-emerald-500 text-zinc-950 items-center justify-center text-[10px] font-extrabold">✓</span>
                                 <span class="inactive-dot w-2 h-2 rounded-full bg-zinc-700"></span>
                             </div>
-                            <span class="text-xs font-mono text-zinc-400">R$ 110,00/kg</span>
+                            <span class="text-xs font-mono text-zinc-400">R$ 120,00/kg</span>
                         </button>
 
                         <button type="button" onclick="selectMaterialPreset('abs', 95, 'ABS / ASA / TPU')" id="mat-abs" class="selectable-btn rounded-xl p-2.5 text-left flex flex-col justify-between">
@@ -367,7 +367,7 @@
                             <label class="block text-[11px] font-medium text-zinc-400 mb-1" for="filamentPriceKg">Preço do Rolo de 1 Kg (1000g)</label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 font-mono">R$</span>
-                                <input type="number" id="filamentPriceKg" value="80.00" min="1" step="1" oninput="onManualFilamentPriceInput()" class="w-full bg-elevated border border-zinc-700 focus:border-emerald-500 rounded-xl pl-9 pr-14 py-2 text-sm font-mono font-bold text-emerald-400 outline-none">
+                                <input type="number" id="filamentPriceKg" value="100.00" min="1" step="1" oninput="onManualFilamentPriceInput()" class="w-full bg-elevated border border-zinc-700 focus:border-emerald-500 rounded-xl pl-9 pr-14 py-2 text-sm font-mono font-bold text-emerald-400 outline-none">
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-zinc-500 font-mono">/ kg</span>
                             </div>
                         </div>
@@ -1584,7 +1584,7 @@
             ],
             customExtras: [],
             plates: [
-                { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 80, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
+                { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 100, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
             ]
         };
 
@@ -1684,9 +1684,9 @@
                         <div>
                             <label class="block text-[10px] text-zinc-400 mb-1">Filamento</label>
                             <select onchange="updatePlateMaterial('${plate.id}', this.value)" class="w-full bg-elevated border border-zinc-700 focus:border-purple-400 rounded-lg px-2 py-1.5 text-xs text-zinc-200 outline-none">
-                                <option value="pla" ${plate.materialKey === 'pla' ? 'selected' : ''}>PLA (R$ 80/kg)</option>
-                                <option value="petg" ${plate.materialKey === 'petg' ? 'selected' : ''}>PETG (R$ 85/kg)</option>
-                                <option value="silk" ${plate.materialKey === 'silk' ? 'selected' : ''}>Silk/Duo (R$ 110/kg)</option>
+                                <option value="pla" ${plate.materialKey === 'pla' ? 'selected' : ''}>PLA (R$ 100/kg)</option>
+                                <option value="petg" ${plate.materialKey === 'petg' ? 'selected' : ''}>PETG (R$ 60/kg)</option>
+                                <option value="silk" ${plate.materialKey === 'silk' ? 'selected' : ''}>Silk/Duo (R$ 120/kg)</option>
                                 <option value="abs" ${plate.materialKey === 'abs' ? 'selected' : ''}>ABS/TPU (R$ 95/kg)</option>
                                 <option value="custom" ${plate.materialKey === 'custom' ? 'selected' : ''}>Outro Preço</option>
                             </select>
@@ -1694,7 +1694,7 @@
 
                         <div>
                             <label class="block text-[10px] text-zinc-400 mb-1">Preço/Kg (R$)</label>
-                            <input type="number" value="${plate.filamentPriceKg !== undefined ? plate.filamentPriceKg : 80}" min="0" step="1"
+                            <input type="number" value="${plate.filamentPriceKg !== undefined ? plate.filamentPriceKg : 100}" min="0" step="1"
                                 oninput="updatePlateField('${plate.id}', 'filamentPriceKg', isNaN(parseFloat(this.value)) ? 0 : Math.max(0, parseFloat(this.value)))"
                                 class="w-full bg-elevated border border-zinc-700 focus:border-purple-400 rounded-lg px-2 py-1.5 text-xs font-mono font-bold text-emerald-400 outline-none">
                         </div>
@@ -1750,7 +1750,7 @@
                 id,
                 name: `Placa #${count}`,
                 materialKey: 'pla',
-                filamentPriceKg: 80,
+                filamentPriceKg: 100,
                 weightGrams: 0,
                 purgeGrams: 0,
                 hours: 0,
@@ -1799,7 +1799,7 @@
             const plate = state.plates.find(p => p.id === id);
             if (!plate) return;
             plate.materialKey = matKey;
-            const prices = { pla: 80, petg: 85, silk: 110, abs: 95 };
+            const prices = { pla: 100, petg: 60, silk: 120, abs: 95 };
             if (prices[matKey]) {
                 plate.filamentPriceKg = prices[matKey];
             }
@@ -2263,7 +2263,7 @@
                 }
 
                 const rawFilPrice = parseFloat(document.getElementById('filamentPriceKg').value);
-                const filamentPriceKg = isNaN(rawFilPrice) ? 80 : Math.max(0, rawFilPrice);
+                const filamentPriceKg = isNaN(rawFilPrice) ? 100 : Math.max(0, rawFilPrice);
                 const rawFail = parseFloat(document.getElementById('failureRate').value);
                 const failureRate = (isNaN(rawFail) ? 0 : Math.max(0, rawFail)) / 100;
 
@@ -2697,7 +2697,7 @@
                             id: 'plate_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
                             name: parsedName,
                             materialKey: 'pla',
-                            filamentPriceKg: 80,
+                            filamentPriceKg: 100,
                             weightGrams: weight,
                             purgeGrams: 0,
                             hours,
@@ -2927,7 +2927,7 @@
                 if (!raw) {
                     if (state.plates.length === 0) {
                         state.plates = [
-                            { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 80, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
+                            { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 100, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
                         ];
                     }
                     return false;
@@ -2975,7 +2975,7 @@
                     state.plates = data.plates;
                 } else {
                     state.plates = [
-                        { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 80, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
+                        { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 100, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
                     ];
                 }
 
@@ -3062,7 +3062,7 @@
             ];
             state.customExtras = [];
             state.plates = [
-                { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 80, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
+                { id: 'plate_1', name: 'Placa #1', materialKey: 'pla', filamentPriceKg: 100, weightGrams: 0, purgeGrams: 0, hours: 0, minutes: 0 }
             ];
 
             setActiveButtonInGroup(['sbm-unit', 'sbm-batch'], 'sbm-unit');
@@ -3075,7 +3075,7 @@
             document.getElementById('purgeGrams').value = '';
             document.getElementById('printHours').value = '';
             document.getElementById('printMinutes').value = '';
-            selectMaterialPreset('pla', 80, 'PLA Padrão');
+            selectMaterialPreset('pla', 100, 'PLA Padrão');
             document.getElementById('failureRate').value = '10';
 
             // Reset multi fields
